@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice VPM-INTL-0426</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #e5e7eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 2rem;
+        }
+
+        /* Invoice card */
+        .invoice {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            padding: 2rem 2rem 2rem 2rem;
+        }
+
+        /* header area with logo / title */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #1e3a5f;
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .brand h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0a2b44;
+            letter-spacing: -0.5px;
+        }
+
+        .brand p {
+            color: #2c5a7a;
+            font-weight: 500;
+            margin-top: 0.2rem;
+        }
+
+        .invoice-badge {
+            text-align: right;
+        }
+
+        .invoice-badge .badge {
+            background: #1e3a5f;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .invoice-badge p {
+            font-size: 0.85rem;
+            color: #374151;
+        }
+
+        /* two columns: details & bill to */
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .details-col p {
+            margin: 0.3rem 0;
+            font-size: 0.9rem;
+        }
+
+        .details-col strong {
+            color: #1f2937;
+        }
+
+        .bill-to {
+            background: #f8fafc;
+            padding: 1rem 1.2rem;
+            border-radius: 16px;
+            min-width: 240px;
+        }
+
+        .bill-to h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0c4e6e;
+            margin-bottom: 0.5rem;
+            border-left: 3px solid #1e3a5f;
+            padding-left: 0.6rem;
+        }
+
+        .bill-to p {
+            margin: 0.2rem 0;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        /* service description box */
+        .service-box {
+            background: #fef9e6;
+            border-left: 5px solid #e6b422;
+            padding: 1rem 1.2rem;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+        }
+
+        .service-box h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-box ul {
+            margin-left: 1.3rem;
+            color: #3b2e1e;
+            font-size: 0.9rem;
+        }
+
+        /* table */
+        .charges-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        .charges-table th,
+        .charges-table td {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0.85rem 0.5rem;
+            text-align: left;
+        }
+
+        .charges-table th {
+            font-weight: 700;
+            color: #1e3a5f;
+            font-size: 0.9rem;
+        }
+
+        .charges-table td:last-child,
+        .charges-table th:last-child {
+            text-align: right;
+        }
+
+        .total-row {
+            border-top: 2px solid #cbd5e1;
+            font-weight: 800;
+            background-color: #fafcff;
+        }
+
+        .total-row td {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #0a2b44;
+        }
+
+        /* payment & terms grid */
+        .footer-grid {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+            border-top: 1px dashed #cbd5e6;
+            padding-top: 1.8rem;
+        }
+
+        .payment-info, .terms-info {
+            flex: 1;
+            background: #f9f9fc;
+            padding: 1rem 1.2rem;
+            border-radius: 14px;
+        }
+
+        .payment-info h4, .terms-info h4 {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #1e3a5f;
+            margin-bottom: 0.7rem;
+            letter-spacing: 0.3px;
+        }
+
+        .payment-info p, .terms-info p {
+            font-size: 0.85rem;
+            margin: 0.3rem 0;
+            color: #2d3a48;
+        }
+
+        .signature-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .signature-block {
+            font-size: 0.85rem;
+        }
+
+        .signature-line {
+            margin-top: 0.5rem;
+            width: 220px;
+            border-bottom: 1px solid #000;
+            margin-bottom: 0.2rem;
+        }
+
+        .watermark-note {
+            font-size: 0.7rem;
+            text-align: center;
+            color: #9ca3af;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="invoice">
+    <!-- HEADER -->
+    <div class="header">
+        <div class="brand">
+            <h1>🧾 VIEUX-PORT DE MONTRÉAL</h1>
+            <p>Logistics & Freight Services &nbsp;|&nbsp; 📍 Montréal, Canada</p>
+        </div>
+        <div class="invoice-badge">
+            <div class="badge">INVOICE</div>
+            <p>Invoice #22-816205</p>
+            <p>Reference: VPM-INTL-0426</p>
+        </div>
+    </div>
+
+    <!-- INVOICE DETAILS + BILL TO -->
+    <div class="info-row">
+        <div class="details-col">
+            <p><strong>Issue Date:</strong> April 16, 2026</p>
+            <p><strong>Service Type:</strong> Freight & Logistics Services</p>
+            <p><strong>Order Ref:</strong> 22-816205</p>
+        </div>
+        <div class="bill-to">
+            <h3>📦 BILL TO</h3>
+            <p>Mr. Roger Karl Stressman Jr.</p>
+            <p>3150 Desatoya Dr.</p>
+            <p>Carson City, Nevada 89701</p>
+            <p>United States</p>
+        </div>
+    </div>
+
+    <!-- SERVICE DESCRIPTION block (original text style) -->
+    <div class="service-box">
+        <h3>📋 SERVICE DESCRIPTION</h3>
+        <p>International logistics and freight handling services including:</p>
+        <ul>
+            <li>Cargo handling</li>
+            <li>Administrative processing</li>
+            <li>Transport coordination</li>
+        </ul>
+    </div>
+
+    <!-- SUMMARY OF CHARGES TABLE -->
+    <table class="charges-table">
+        <thead>
+            <tr><th>Service Description</th><th>Amount (USD)</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Handling Services</td><td>$3,100</td></tr>
+            <tr><td>Processing Services</td><td>$2,000</td></tr>
+            <tr class="total-row"><td><strong>Total Due</strong></td><td><strong>$5,100 USD</strong></td></tr>
+        </tbody>
+    </table>
+
+    <!-- PAYMENT & TERMS section -->
+    <div class="footer-grid">
+        <div class="payment-info">
+            <h4>💳 PAYMENT INFORMATION</h4>
+            <p>Payment method: Bank transfer or approved business channels</p>
+            <p>Reference: Invoice #22-816205</p>
+            <p>✅ Payment is due upon receipt</p>
+        </div>
+        <div class="terms-info">
+            <h4>📜 TERMS</h4>
+            <p>• Services rendered upon confirmation of payment</p>
+            <p>• All charges are final once processing begins</p>
+            <p>• Timelines may vary depending on service conditions</p>
+            <p>• This document is a commercial invoice for services only</p>
+        </div>
+    </div>
+
+    <!-- AUTHORIZED SIGNATURE -->
+    <div class="signature-area">
+        <div class="signature-block">
+            <p><strong>Authorized Signature</strong></p>
+            <div class="signature-line"></div>
+            <p>Cordy white &nbsp;&nbsp;|&nbsp; Logistics Officer</p>
+            <p style="font-size:0.8rem; margin-top:4px;">Date: 17/04/26</p>
+        </div>
+        <div style="font-size:0.75rem; color:#4b5563;">
+            VPM-MTL-2026
+        </div>
+    </div>
+    <div class="watermark-note">
+        Electronic invoice — valid without wet signature
+    </div>
+</div>
+</body>
+</html>
